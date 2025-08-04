@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Prediction</title>
+</head>
+<body>
+    <h2>Loan Approval Prediction</h2>
+    <form method="POST">
+        {% csrf_token %}
+        Gender: <input type="text" name="gender"><br>
+        Married: <input type="text" name="married"><br>
+        Dependents: <input type="text" name="dependents"><br>
+        Education: <input type="text" name="education"><br>
+        Self Employed: <input type="text" name="self_employed"><br>
+        Applicant Income: <input type="text" name="applicant_income"><br>
+        Coapplicant Income: <input type="text" name="coapplicant_income"><br>
+        Loan Amount: <input type="text" name="loan_amount"><br>
+        Loan Term: <input type="text" name="loan_term"><br>
+        Credit History: <input type="text" name="credit_history"><br>
+        Property Area: <input type="text" name="property_area"><br>
+        <input type="submit" value="Predict">
+    </form>
+    {% if result %}
+        <h3>Result: {{ result }}</h3>
+    {% endif %}
+</body>
+</html>
